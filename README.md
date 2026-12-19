@@ -698,15 +698,15 @@ Verified on Salesforce API `v62.0` (Test Run ID `707d200001GFUM4AAP` — **26/26
 | :------------------------------------------------------------------------------------------------------- | :---------------------------------------------------------- | :---------------: |
 | [`GuardException.cls`](force-app/main/default/classes/exceptions/GuardException.cls)                     | Structured exception & `toMap()` serialization              |     **100%**      |
 | [`GuardStringValidator.cls`](force-app/main/default/classes/validators/GuardStringValidator.cls)         | String empty/blank/length/regex validation                  |     **100%**      |
+| [`GuardFlowAction.cls`](force-app/main/default/classes/invocable/GuardFlowAction.cls)                    | Flow & Agentforce `@InvocableMethod`                        |      **100%**      |
 | [`GuardSchemaValidator.cls`](force-app/main/default/classes/validators/GuardSchemaValidator.cls)         | Opt-in running-user CRUD & FLS guards                       |     **100%**      |
+| [`GuardSObjectValidator.cls`](force-app/main/default/classes/validators/GuardSObjectValidator.cls)       | Id parsing, SObjectType & `isSet()` field checks            |      **100%**      |
+| [`GuardRecord.cls`](force-app/main/default/classes/core/GuardRecord.cls)                                 | Fluent Trigger `addError()` & `.skipInaccessible()` builder |      **99%**      |
 | [`GuardContext.cls`](force-app/main/default/classes/context/GuardContext.cls)                            | `Quiddity` & Trigger resolution + `LwcScope` + hooks        |      **99%**      |
 | [`Guard.cls`](force-app/main/default/classes/core/Guard.cls)                                             | Public facade entry point                                   |      **97%**      |
 | [`GuardObjectValidator.cls`](force-app/main/default/classes/validators/GuardObjectValidator.cls)         | Object nullability & Boolean state assertions               |      **97%**      |
 | [`GuardCollectionValidator.cls`](force-app/main/default/classes/validators/GuardCollectionValidator.cls) | List, Set & Map covariance validation                       |      **95%**      |
 | [`GuardNumericValidator.cls`](force-app/main/default/classes/validators/GuardNumericValidator.cls)       | Bounds, inclusive range & non-zero checks                   |      **95%**      |
-| [`GuardSObjectValidator.cls`](force-app/main/default/classes/validators/GuardSObjectValidator.cls)       | Id parsing, SObjectType & `isSet()` field checks            |      **94%**      |
-| [`GuardRecord.cls`](force-app/main/default/classes/core/GuardRecord.cls)                                 | Fluent Trigger `addError()` & `.skipInaccessible()` builder |      **91%**      |
-| [`GuardFlowAction.cls`](force-app/main/default/classes/invocable/GuardFlowAction.cls)                    | Flow & Agentforce `@InvocableMethod`                        |      **83%**      |
 
 ---
 
