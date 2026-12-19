@@ -33,7 +33,7 @@ private class GuardRecordTest {
     private static void testInvalidGuardArgumentsThrowGuardException() {
         Account sparseAcc = new Account(
             Name = 'AccountName',
-            NumberOfEmployees = 120, 
+            NumberOfEmployees = 120,
             AnnualRevenue = 1000
         );
 
@@ -168,7 +168,11 @@ private class GuardRecordTest {
         };
 
         List<String> actual = validator.getErrorMessages();
-        Assert.areEqual(expected.size(), actual.size(), 'Each failing guard should record one error.');
+        Assert.areEqual(
+            expected.size(),
+            actual.size(),
+            'Each failing guard should record one error.'
+        );
         for (Integer i = 0; i < expected.size(); i++) {
             Assert.areEqual(expected[i], actual[i], 'Unexpected message at index ' + i);
         }
@@ -188,8 +192,7 @@ private class GuardRecordTest {
     @IsTest
     private static void testNumericStringFieldIsConvertedToDecimal() {
         Account sparseAcc = new Account(AccountNumber = '5');
-        GuardRecord validator = Guard.onRecord(sparseAcc)
-            .isLessThan(Account.AccountNumber, 1000);
+        GuardRecord validator = Guard.onRecord(sparseAcc).isLessThan(Account.AccountNumber, 1000);
 
         Assert.isFalse(validator.hasErrors());
         Assert.areEqual(0, sparseAcc.getErrors().size());

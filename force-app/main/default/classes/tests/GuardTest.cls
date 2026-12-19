@@ -364,7 +364,16 @@ private class GuardTest {
 
         Guard.hasPopulatedField(acc, Account.Name, 'acc');
 
-        for (String badId : new List<String>{ null, '', '   ', 'invalid-id', '0010000000000012', '!!!!!!!!!!!!!!!' }) {
+        for (
+            String badId : new List<String>{
+                null,
+                '',
+                '   ',
+                'invalid-id',
+                '0010000000000012',
+                '!!!!!!!!!!!!!!!'
+            }
+        ) {
             try {
                 Guard.isValidId(badId, 'recordId');
                 Assert.fail('Expected GuardException for invalid Id: ' + badId);
@@ -941,7 +950,12 @@ private class GuardTest {
             Assert.areEqual(GuardException.ERR_NULL_VALUE, ex.getErrorCode());
         }
         try {
-            Guard.isSObjectType(new Account(), Contact.SObjectType, 'rec', 'Custom wrong sobject type');
+            Guard.isSObjectType(
+                new Account(),
+                Contact.SObjectType,
+                'rec',
+                'Custom wrong sobject type'
+            );
             Assert.fail('Expected GuardException.');
         } catch (GuardException ex) {
             Assert.areEqual(GuardException.ERR_SOBJECT_TYPE, ex.getErrorCode());
@@ -971,7 +985,12 @@ private class GuardTest {
             Assert.areEqual(GuardException.ERR_UNPOPULATED_FIELD, ex.getErrorCode());
         }
         try {
-            Guard.hasPopulatedField((SObject) null, Account.Name, 'rec', 'Custom null record for field');
+            Guard.hasPopulatedField(
+                (SObject) null,
+                Account.Name,
+                'rec',
+                'Custom null record for field'
+            );
             Assert.fail('Expected GuardException.');
         } catch (GuardException ex) {
             Assert.areEqual(GuardException.ERR_NULL_VALUE, ex.getErrorCode());
